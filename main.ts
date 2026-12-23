@@ -1357,12 +1357,14 @@ function renderPlatformDetailPage(detail: any, compareDetail?: any) {
           const c1 = ms1Comp[k], c2 = ms2Comp[k];
           return c1 && c2
             && c1.normalized !== null && c1.normalized !== undefined && Number.isFinite(Number(c1.normalized))
-            && c2.normalized !== null && c2.normalized !== undefined && Number.isFinite(Number(c2.normalized));
+            && c2.normalized !== null && c2.normalized !== undefined && Number.isFinite(Number(c2.normalized))
+            && c1.weight !== null && c1.weight !== undefined && Number.isFinite(Number(c1.weight))
+            && c2.weight !== null && c2.weight !== undefined && Number.isFinite(Number(c2.weight));
         })
         .sort();
       if (validPairs.length >= 3) {
-        const data1 = validPairs.map(k => Number(ms1Comp[k].normalized));
-        const data2 = validPairs.map(k => Number(ms2Comp[k].normalized));
+        const data1 = validPairs.map(k => Number(ms1Comp[k].normalized) * Number(ms1Comp[k].weight));
+        const data2 = validPairs.map(k => Number(ms2Comp[k].normalized) * Number(ms2Comp[k].weight));
         const maxVal = Math.max(...data1.concat(data2), 0.01);
         const ctx = radarCanvas.getContext('2d');
         if (ctx) {
@@ -1508,7 +1510,9 @@ function renderCompareSectionHtml(detail: any, compareDetail: any): string {
     const c1 = comps1[k], c2 = comps2[k];
     return c1 && c2
       && c1.normalized !== null && c1.normalized !== undefined && Number.isFinite(Number(c1.normalized))
-      && c2.normalized !== null && c2.normalized !== undefined && Number.isFinite(Number(c2.normalized));
+      && c2.normalized !== null && c2.normalized !== undefined && Number.isFinite(Number(c2.normalized))
+      && c1.weight !== null && c1.weight !== undefined && Number.isFinite(Number(c1.weight))
+      && c2.weight !== null && c2.weight !== undefined && Number.isFinite(Number(c2.weight));
   });
 
   let overlapScore1: number | null = null;
